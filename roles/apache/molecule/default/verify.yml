@@ -1,0 +1,41 @@
+---
+- name: Verify
+  hosts: instance
+  gather_facts: false
+
+  tasks:
+    - name: Check if Apache package is installed (RedHat)
+      ansible.builtin.shell: rpm -q httpd
+      register: apache_rpm
+      ignore_errors: true
+
+    - name: Check if Apache package is installed (Debian)
+      ansible.builtin.shell: dpkg -l | grep apache2
+      register: apache_deb
+      ignore_errors: true
+
+    - name: Assert Apache is installed
+      ansible.builtin.assert:
+        that:
+          - apache_rpm.rc == 0 or apache_deb.rc == 0
+
+    - name: Check if Apache service is running
+      ansible.builtin.service_facts:
+
+    - name: Assert Apache service is running (RedHat)
+      ansible.builtin.assert:
+        that:
+          - "'httpd' in ansible_facts.services and ansible_facts.services['httpd'].state == 'running'"
+      ignore_errors: true
+
+    - name: Assert Apache service is running (Debian)
+      ansible.builtin.assert:
+        that:
+          - "'apache2' in ansible_facts.services and ansible_facts.services['apache2'].state == 'running'"
+      ignore_errors: true
+
+    - name: Check if port 80 is open
+      ansible.builtin.wait_for:
+        port: 80
+        state: started
+        timeout: 3

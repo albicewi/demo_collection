@@ -1,0 +1,25 @@
+driver:
+  name: docker
+
+platforms:
+  - name: instance
+    image: "geerlingguy/docker-debian12-ansible:latest"
+    command: sleep infinity
+    privileged: true
+
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_CONFIG: "/home/willy/projet-collection/collections/ansible_collections/baillargent/demo_collection/roles/hello_role/molecule/default/ansible.cfg"
+  playbooks:
+    prepare: prepare.yml
+    converge: converge.yml 
+
+# Build the collection before running the tests in order to install it in the container
+dependency:
+  name: shell
+  command: molecule/default/scripts/build_collection.sh    
+
+# Use testinfra to verify role with scripts in tests/ directory
+verifier:
+  name: testinfra

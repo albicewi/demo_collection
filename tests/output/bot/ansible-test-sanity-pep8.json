@@ -1,0 +1,10 @@
+{
+    "docs": "https://docs.ansible.com/ansible-core/2.19/dev_guide/testing/sanity/pep8.html", 
+    "results": [
+        {
+            "message": "The test `ansible-test sanity --test pep8` [[explain](https://docs.ansible.com/ansible-core/2.19/dev_guide/testing/sanity/pep8.html)] failed with 7 errors:", 
+            "output": "plugins/filter/string_filters.py:5:1: E302: expected 2 blank lines, found 1\nplugins/filter/string_filters.py:9:10: W292: no newline at end of file\nplugins/lookup/random_number.py:4:1: E302: expected 2 blank lines, found 1\nplugins/modules/hello_module.py:3:1: E302: expected 2 blank lines, found 1\nplugins/modules/hello_module.py:19:1: E302: expected 2 blank lines, found 1\nplugins/modules/hello_module.py:22:1: E305: expected 2 blank lines after class or function definition, found 1\ntests/unit/test_hello_module.py:3:1: E302: expected 2 blank lines, found 1"
+        }
+    ], 
+    "verified": false
+}

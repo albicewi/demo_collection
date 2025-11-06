@@ -1,0 +1,10 @@
+- name: Installer Apache
+  ansible.builtin.package:
+    name: apache2
+    state: present
+
+- name: S'assurer qu'Apache est démarré et activé
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: yes

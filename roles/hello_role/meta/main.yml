@@ -1,0 +1,5 @@
+galaxy_info:
+  author: toi
+  description: "Rôle qui utilise un module custom pour dire bonjour"
+  license: MIT
+  min_ansible_version: 2.11 

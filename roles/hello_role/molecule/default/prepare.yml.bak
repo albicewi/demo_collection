@@ -1,0 +1,21 @@
+# Cas où l'on copie la collection locale dans le conteneur de test
+- name: Préparer le conteneur
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Installer Ansible
+      ansible.builtin.raw: |
+        apt-get update -y
+        apt-get install -y ansible
+
+    - name: Créer le dossier des collections
+      ansible.builtin.file:
+        path: /root/.ansible/collections
+        state: directory
+        recurse: true
+
+    - name: Copier la collection locale dans le conteneur
+      ansible.builtin.copy:
+        src: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}/../../../.."
+        dest: /root/.ansible/collections/
+

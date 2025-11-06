@@ -1,0 +1,8 @@
+- name: Dire bonjour avec le module custom
+  baillargent.demo_collection.hello_module:
+    name: "Monsieur ALBICE"
+  register: result
+
+- name: Afficher le message
+  debug:
+    msg: "{{ result.message }}"

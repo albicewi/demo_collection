@@ -1,0 +1,4 @@
+- name: Test du rôle hello_role
+  hosts: all
+  roles:
+    - role: baillargent.demo_collection.hello_role

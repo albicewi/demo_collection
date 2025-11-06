@@ -1,0 +1,18 @@
+# Exécuter dans le container les étapes de préparation avant de lancer les tests
+- name: Prepare container
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Install Ansible
+      ansible.builtin.raw: |
+        apt update -y
+        apt install -y ansible
+
+    - name: Copy built collection into container
+      copy:
+        #src: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}/../../*.tar.gz"
+        src: /home/willy/projet-collection/collections/ansible_collections/baillargent/demo_collection/build/baillargent-demo_collection-1.0.0.tar.gz
+        dest: /tmp/collection.tar.gz
+
+    - name: Install collection archive
+      ansible.builtin.command: ansible-galaxy collection install /tmp/collection.tar.gz

@@ -1,0 +1,10 @@
+{
+    "docs": "https://docs.ansible.com/ansible-core/2.19/dev_guide/testing/sanity/validate-modules.html", 
+    "results": [
+        {
+            "message": "The test `ansible-test sanity --test validate-modules` [[explain](https://docs.ansible.com/ansible-core/2.19/dev_guide/testing/sanity/validate-modules.html)] failed with 10 errors:", 
+            "output": "plugins/lookup/random_number.py:0:0: deprecation-mismatch: \"meta/runtime.yml\" and DOCUMENTATION.deprecation do not agree.\nplugins/lookup/random_number.py:0:0: missing-documentation: No DOCUMENTATION provided\nplugins/lookup/random_number.py:0:0: missing-gplv3-license: GPLv3 license header not found in the first 20 lines of the module\nplugins/modules/hello_module.py:0:0: deprecation-mismatch: \"meta/runtime.yml\" and DOCUMENTATION.deprecation do not agree.\nplugins/modules/hello_module.py:0:0: doc-default-does-not-match-spec: Argument 'name' in argument_spec defines default as ('World') but documentation defines default as (None)\nplugins/modules/hello_module.py:0:0: missing-documentation: No DOCUMENTATION provided\nplugins/modules/hello_module.py:0:0: missing-examples: No EXAMPLES provided\nplugins/modules/hello_module.py:0:0: missing-gplv3-license: GPLv3 license header not found in the first 20 lines of the module\nplugins/modules/hello_module.py:0:0: parameter-type-not-in-doc: Argument 'last_run' in argument_spec defines type as 'str' but documentation doesn't define type\nplugins/modules/hello_module.py:0:0: parameter-type-not-in-doc: Argument 'name' in argument_spec defines type as 'str' but documentation doesn't define type"
+        }
+    ], 
+    "verified": false
+}

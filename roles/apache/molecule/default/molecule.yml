@@ -1,0 +1,29 @@
+driver:
+  name: docker
+
+platforms:
+  - name: instance
+    image: "geerlingguy/docker-debian12-ansible:latest"
+    command: sleep infinity
+    privileged: true
+
+provisioner:
+  name: ansible
+  playbooks:
+    prepare: prepare.yml
+    converge: converge.yml
+  config_options:
+    defaults:
+      remote_tmp: /tmp
+
+# Build the collection before running the tests in order to install it in the container
+dependency:
+  name: shell
+  command: |
+    molecule/default/scripts/clean.sh
+    molecule/default/scripts/build_collection.sh
+
+verifier:
+  name: ansible
+  options:
+    verify_playbook: verify.yml

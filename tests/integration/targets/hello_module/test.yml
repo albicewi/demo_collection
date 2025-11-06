@@ -1,0 +1,12 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Test du module hello_module
+      baillargent.demo_collection.hello_module:
+        name: "IntegrationTest"
+      register: result
+
+    - name: Vérifier le message
+      assert:
+        that:
+          - result.message == "Hello, IntegrationTest!"

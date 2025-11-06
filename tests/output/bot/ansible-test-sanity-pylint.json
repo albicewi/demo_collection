@@ -1,0 +1,10 @@
+{
+    "docs": "https://docs.ansible.com/ansible-core/2.19/dev_guide/testing/sanity/pylint.html", 
+    "results": [
+        {
+            "message": "The test `ansible-test sanity --test pylint` [[explain](https://docs.ansible.com/ansible-core/2.19/dev_guide/testing/sanity/pylint.html)] failed with 3 errors:", 
+            "output": "plugins/filter/string_filters.py:9:0: missing-final-newline: Final newline missing\ntests/unit/test_hello_module.py:6:39: multiple-statements: More than one statement on a single line\ntests/unit/test_hello_module.py:9:30: unnecessary-lambda: Lambda may not be necessary"
+        }
+    ], 
+    "verified": false
+}

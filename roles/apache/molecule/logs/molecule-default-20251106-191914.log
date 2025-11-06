@@ -1,0 +1,14 @@
+[test_wrapper] scenario=default
+[test_wrapper] /home/willy/projet-collection/collections/ansible_collections/baillargent/demo_collection/roles/apache/molecule/default/scripts/clean.sh
+[molecule-clean] Removing Molecule ephemeral dirs in /home/willy/.ansible/tmp/
+[molecule-clean] Removing containers whose name match 'molecule'
+[molecule-clean] no containers matching 'molecule'
+[molecule-clean] Done.
+[test_wrapper] molecule destroy -s default
+[31m[1mCRITICAL[0m 'molecule/default/molecule.yml' glob failed.  Exiting.
+[31mERROR   [0m 'molecule/default/molecule.yml' glob failed.  Exiting.
+[test_wrapper] Command failed: molecule destroy -s default
+[test_wrapper] molecule create -s default
+[31m[1mCRITICAL[0m 'molecule/default/molecule.yml' glob failed.  Exiting.
+[31mERROR   [0m 'molecule/default/molecule.yml' glob failed.  Exiting.
+[test_wrapper] Command failed: molecule create -s default

@@ -1,0 +1,34 @@
+---
+# No-op create playbook: let the Docker driver create instances automatically.
+- name: Create (no-op)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+
+    - name: Cleanup stale Molecule ephemeral dirs (host)
+      ansible.builtin.shell:
+        cmd: rm -rf "{{ lookup('env','HOME') }}/.ansible/tmp/molecule.*" || true
+      register: cleanup_out
+      ignore_errors: true
+
+    - name: Show cleanup result
+      ansible.builtin.debug:
+        var: cleanup_out
+
+    - name: List docker containers on host (diagnostic)
+      ansible.builtin.command:
+        argv:
+          - docker
+          - ps
+          - -a
+      register: docker_ps
+      ignore_errors: true
+
+    - name: Show docker ps output
+      ansible.builtin.debug:
+        var: docker_ps
+
+    - name: No-op create
+      ansible.builtin.debug:
+        msg: "Using docker driver to create instances"
